@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Backtest Lie Detector</title>
+<link rel="stylesheet" href="css/report.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body class="paper">
+<main id="main">
+<section id="intake" class="intake" aria-labelledby="intake_h">
+  <h1 id="intake_h">Is your backtest lying?</h1>
+  <p class="lede">Ten checks for the ways a backtest fools you. Your files stay in this browser. Nothing is uploaded, and this page makes no network calls.</p>
+
+  <form id="form" autocomplete="off" novalidate>
+    <fieldset>
+      <legend>1. Your results</legend>
+      <p class="hint" id="h_results">A CSV of trades, a fill log, or a daily equity curve.</p>
+      <div class="grid">
+        <label class="wide">Results file (required) <input id="f_primary" type="file" accept=".csv,.txt,text/csv" aria-required="true" aria-describedby="h_results"></label>
+      </div>
+      <p id="found" class="found" role="status"></p>
+      <div id="mapping" hidden>
+        <p class="hint" id="h_mapping">Check what each column means. Fields marked optional can stay empty.</p>
+        <div class="grid">
+          <label class="wide">This file has <select id="m_mode" aria-describedby="h_mapping"></select></label>
+          <div id="m_fields" class="grid wide"></div>
+        </div>
+      </div>
+      <details>
+        <summary>Add more files for a stronger test</summary>
+        <div class="grid">
+          <label>Benchmark (date, close) <input id="f_bench" type="file" accept=".csv,.txt,text/csv"></label>
+          <label>Price bars (symbol, date, high, low, close) <input id="f_bars" type="file" accept=".csv,.txt,text/csv"></label>
+          <label class="wide">Delisted symbols, separated by commas or spaces <input id="a_delisted" type="text"></label>
+        </div>
+      </details>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. About this test</legend>
+      <div class="grid">
+        <label>Asset class
+          <select id="a_assetClass"><option value="us_equity">US stocks and ETFs</option><option value="crypto">Crypto</option><option value="futures">Futures</option><option value="forex">Forex</option><option value="other">Something else</option></select>
+        </label>
+        <label>Are costs already in these results?
+          <select id="a_costsIncluded"><option value="">Not sure</option><option value="yes">Yes</option><option value="no">No</option></select>
+        </label>
+        <label>Where did the price data come from? <input id="a_dataSource" type="text"></label>
+        <label>When were the symbols picked?
+          <select id="a_universe"><option value="">Not sure</option><option value="before">Before the test period</option><option value="after">After the test period</option></select>
+        </label>
+        <label>Strategy variants tried before this one <input id="a_variants" type="number" min="1" step="1" inputmode="numeric"></label>
+        <label>Starting capital, in dollars <input id="a_capital" type="number" min="0" step="any" inputmode="decimal"></label>
+        <label>In-sample period ends <input id="a_isEnd" type="date"></label>
+        <label>Out-of-sample period starts <input id="a_oosStart" type="date"></label>
+        <label>Does the strategy use a language model?
+          <select id="a_usesLlm"><option value="">Not sure</option><option value="no">No</option><option value="yes">Yes</option></select>
+        </label>
+        <label>Typical position, as a % of the stock's daily volume <input id="a_sizeOfVolume" type="number" min="0" step="any" inputmode="decimal"></label>
+        <label id="l_model" hidden>Which model? <select id="a_llmModel"></select></label>
+      </div>
+      <details>
+        <summary>Change the cost floor</summary>
+        <p class="hint" id="h_costs">These are assumptions, not quotes. Use your own broker's numbers if you have them.</p>
+        <div class="grid">
+          <label>Commission per share or contract, per side, in dollars <input id="c_perUnit" type="number" min="0" step="any" inputmode="decimal" aria-describedby="h_costs"></label>
+          <label>Half-spread per side, in basis points <input id="c_halfSpreadBps" type="number" min="0" step="any" inputmode="decimal" aria-describedby="h_costs"></label>
+          <label>Yearly turnover, for equity curves (2 = capital traded twice a year) <input id="a_turnoverPerYear" type="number" min="0" step="any" inputmode="decimal"></label>
+          <label>Variance of Sharpe across your variants, annualised <input id="a_sharpeVarianceAnnual" type="number" min="0" step="any" inputmode="decimal"></label>
+        </div>
+      </details>
+    </fieldset>
+
+    <div class="bar">
+      <button id="run" class="go" type="submit">Run the ten checks</button>
+      <button id="sample" type="button">Try a sample backtest</button>
+    </div>
+    <p id="err" class="err" role="alert"></p>
+  </form>
+</section>
+
+<div id="report"></div>
+<div id="tools" class="tools" role="group" aria-label="Report actions" hidden>
+  <button id="dl_html" type="button">Download report (HTML)</button>
+  <button id="dl_pdf" type="button">Save report as PDF</button>
+  <button id="again" type="button">Check another backtest</button>
+</div>
+</main>
+
+<footer class="appfoot">
+  <p>Analytics only. Not investment advice. <a href="launch/landing.html">What this tool checks</a></p>
+  <p class="pro"><a href="https://kovisko.gumroad.com/l/lie-detector-pro" rel="noopener">Check many backtests at once from the command line or a GitHub Action: the Pro pack on Gumroad</a></p>
+</footer>
+
+<script src="js/stats.js"></script>
+<script src="js/csv.js"></script>
+<script src="js/columns.js"></script>
+<script src="js/dataset.js"></script>
+<script src="js/portfolio.js"></script>
+<script src="js/checks/costs.js"></script>
+<script src="js/checks/power.js"></script>
+<script src="js/checks/multiple_testing.js"></script>
+<script src="js/checks/benchmark.js"></script>
+<script src="js/checks/lookahead.js"></script>
+<script src="js/checks/survivorship.js"></script>
+<script src="js/checks/contamination.js"></script>
+<script src="js/checks/concentration.js"></script>
+<script src="js/checks/oos.js"></script>
+<script src="js/checks/luck.js"></script>
+<script src="js/analyze.js"></script>
+<script src="js/report.js"></script>
+<script src="js/embeds.generated.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

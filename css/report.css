@@ -1,0 +1,90 @@
+/* The report: a polygraph chart. Nine pens on green chart paper; red ink only where a check failed. */
+:root {
+  color-scheme: light;
+  --paper: #e4efe9; --grid: #c3dacf; --grid-strong: #a9c9bb;
+  --ink: #14304a; --soft: #3d525e; --red: #a00c25; --amber: #6d4800;
+  --head: "Avenir Next Condensed", "DIN Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --body: "Iowan Old Style", Charter, Georgia, "Times New Roman", serif;
+}
+/* --soft, --red and --amber clear 4.5:1 on the darkest grid line, not just on the paper: text on this page crosses those lines. tests/test_launch.py computes it. */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body.paper {
+  margin: 0; color: var(--ink); font: 17px/1.55 var(--body);
+  background-color: var(--paper);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+    linear-gradient(var(--grid-strong) 1px, transparent 1px), linear-gradient(90deg, var(--grid-strong) 1px, transparent 1px);
+  background-size: 16px 16px, 16px 16px, 80px 80px, 80px 80px;
+}
+a { color: var(--ink); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.report { max-width: 1040px; margin: 0 auto; padding: 40px 32px 56px; }
+.report dl, .report dd { margin: 0; }
+.hero .verdict {
+  margin: 4px 0 10px -3px; font: 800 clamp(58px, 13.5vw, 148px)/.9 var(--head); letter-spacing: -.015em;
+  overflow-wrap: anywhere;
+}
+.v-lying .hero .verdict { color: var(--red); }
+.v-unproven .hero .verdict { color: var(--amber); }
+.verdict:focus { outline: none; }
+.case { margin: 0; color: var(--soft); }
+.line { margin: 0 0 22px; max-width: 34em; font-size: 20px; line-height: 1.4; }
+.fig { display: flex; flex-wrap: wrap; gap: 8px 44px; padding-bottom: 26px; }
+.fig dt { color: var(--soft); font-size: 14px; }
+.fig dd { font: 700 30px/1.15 var(--head); font-variant-numeric: tabular-nums; }
+
+.strip { border-top: 2px solid var(--ink); }
+.ch {
+  display: grid; grid-template-columns: minmax(150px, 190px) minmax(0, 1fr); column-gap: 24px;
+  padding: 0 0 18px; border-bottom: 1px solid var(--grid-strong); break-inside: avoid;
+}
+.pen { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; height: 60px; }
+.no { flex: none; width: 1.4em; font: 700 17px/1 var(--head); color: var(--soft); font-variant-numeric: tabular-nums; }
+.pen svg { flex: 1; min-width: 0; height: 60px; display: block; overflow: visible; }
+.pen path { fill: none; stroke: var(--ink); stroke-width: 1.3; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.s-warn .pen path { stroke: var(--amber); stroke-width: 1.5; }
+.s-fail .pen path { stroke: var(--red); stroke-width: 1.9; }
+.read { grid-row: 2 / span 2; padding-left: calc(1.4em + 12px); }
+.read .ct { margin: 0; font: 700 23px/1.15 var(--head); }
+.st { margin: 2px 0 0; font: 700 17px/1.2 var(--head); color: var(--soft); }
+.s-warn .st { color: var(--amber); }
+.s-fail .st { color: var(--red); }
+.say { margin: 0 0 10px; max-width: 40em; font-size: 18px; line-height: 1.42; }
+.ch dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px 22px; }
+.ch dt { color: var(--soft); font-size: 13.5px; line-height: 1.3; }
+.ch dd { font-size: 15.5px; line-height: 1.3; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+
+.notes { max-width: 44em; margin-top: 30px; }
+.notes .nt { margin: 0 0 4px; font: 700 23px/1.2 var(--head); }
+.notes p, .notes ul { margin: 0; }
+.notes ul { padding-left: 1.1em; }
+.legal { margin-top: 34px; padding-top: 12px; border-top: 2px solid var(--ink); font-size: 15px; color: var(--soft); }
+
+/* an example report: the rule and its limits, above the report itself */
+.example { max-width: 1040px; margin: 0 auto; padding: 22px 32px 0; }
+.example .back { margin: 0 0 18px; font-size: 16px; }
+.example .back a { display: inline-block; padding: 10px 0; }
+.example .tag { margin: 0; color: var(--soft); font: 700 18px/1.3 var(--head); }
+.example h1 { margin: 2px 0 12px -1px; font: 800 clamp(38px, 6vw, 60px)/1 var(--head); }
+.example h2 { margin: 18px 0 4px; font: 700 23px/1.2 var(--head); }
+.example p, .example ul { max-width: 44em; margin: 0 0 10px; }
+.example ul { padding-left: 1.1em; }
+.example + .report { padding-top: 26px; }
+
+@media (max-width: 680px) {
+  body.paper { font-size: 16px; }
+  .report { padding: 24px 16px 40px; }
+  .example { padding: 14px 16px 0; }
+  .hero .verdict { font-size: clamp(50px, 17vw, 96px); margin-left: -2px; }
+  .line { font-size: 18px; }
+  .fig { gap: 8px 28px; }
+  .fig dd { font-size: 25px; }
+  .ch { display: block; }
+  .read { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-left: 0; margin-bottom: 4px; }
+  .ch dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media print {
+  body.paper { -webkit-print-color-adjust: exact; print-color-adjust: exact; font-size: 11.5pt; }
+  .report { max-width: none; padding: 0; }
+  .hero .verdict { font-size: 76pt; }
+}

@@ -1,0 +1,43 @@
+/* The form around the report. Shares the chart paper and tokens of css/report.css, which loads first. */
+.intake { max-width: 760px; margin: 0 auto; padding: 44px 32px 72px; }
+.intake h1 { margin: 0 0 14px -2px; font: 800 clamp(46px, 9vw, 84px)/.95 var(--head); letter-spacing: -.012em; }
+.lede { margin: 0 0 30px; font-size: 20px; line-height: 1.4; max-width: 30em; }
+fieldset { margin: 0; padding: 18px 0 22px; border: 0; border-top: 2px solid var(--ink); min-width: 0; }
+legend { padding: 0 12px 0 0; font: 700 25px/1.2 var(--head); }
+.hint { margin: 0 0 12px; color: var(--soft); font-size: 15.5px; line-height: 1.4; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 22px; }
+.wide { grid-column: 1 / -1; }
+label { display: block; font-size: 15.5px; line-height: 1.3; }
+input, select, button { font: inherit; color: var(--ink); }
+input:not([type=file]), select {
+  display: block; width: 100%; min-height: 44px; margin-top: 4px; padding: 8px 9px; background: #f6faf8;
+  border: 1px solid var(--soft); border-radius: 2px;
+}
+[aria-invalid="true"] { border: 2px solid var(--red); }
+input[type=file] { display: block; width: 100%; min-height: 44px; margin-top: 4px; padding: 8px 0; font-size: 15px; }
+#report .verdict:focus { outline: none; }
+details { margin-top: 14px; }
+summary { cursor: pointer; padding: 10px 0; font-size: 16px; }
+details > .grid { margin-top: 12px; }
+button { cursor: pointer; min-height: 46px; padding: 11px 20px; background: transparent; border: 2px solid var(--ink); border-radius: 2px; font: 700 19px/1.1 var(--head); }
+button.go { background: var(--ink); color: #f6faf8; }
+.bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding-top: 6px; }
+.found { margin: 10px 0 0; font-size: 15.5px; }
+.found:empty { margin: 0; }
+.err { margin: 12px 0 0; color: var(--red); font-size: 16px; }
+.err:empty { margin: 0; }
+.tools { max-width: 1040px; margin: 0 auto; padding: 0 32px 40px; display: flex; flex-wrap: wrap; gap: 12px; }
+.appfoot { max-width: 760px; margin: 0 auto; padding: 0 32px 34px; }
+.appfoot p { margin: 0; padding-top: 12px; border-top: 2px solid var(--ink); font-size: 15.5px; }
+.appfoot a { display: inline-block; padding: 8px 0; }
+[data-state=done] .appfoot { display: none; }
+[hidden] { display: none !important; }
+@media (max-width: 680px) {
+  .intake { padding: 26px 16px 48px; }
+  .lede { font-size: 18px; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .tools { padding: 0 16px 32px; }
+  .tools button, .bar button { flex: 1 1 100%; }
+  .appfoot { padding: 0 16px 26px; }
+}
+@media print { .intake, .tools, .appfoot { display: none !important; } }
